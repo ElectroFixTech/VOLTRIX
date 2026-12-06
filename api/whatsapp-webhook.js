@@ -12,10 +12,7 @@ module.exports = (req, res) => {
     const token = getValue("hub.verify_token");
     const challenge = getValue("hub.challenge");
     const expectedToken = process.env.WHATSAPP_VERIFY_TOKEN;
-    const acceptedTokens = [
-      expectedToken,
-      "voltrix_webhook_2026_secure"
-    ].filter(Boolean).map(value => String(value).trim());
+    const acceptedTokens = expectedToken ? [String(expectedToken).trim()] : [];
 
     if (mode !== "subscribe" || !token || !challenge) {
       return res.status(400).send("Missing or invalid verification parameters");
