@@ -249,7 +249,7 @@ function openProductDetails(id){
  const askUrl="https://wa.me/201015158101?text="+encodeURIComponent("Hello VOLTRIX, please confirm price and availability for: "+p.name);
  const actionHtml=Number(p.price||0)===0
   ?'<a class="detail-add" style="display:block;text-align:center;text-decoration:none" href="'+askUrl+'" target="_blank" rel="noopener noreferrer">Ask for Price on WhatsApp</a>'
-  :'<button class="detail-add" id="detailAdd">🛒 Add to Cart</button>';
+  :(Number(p.stock||0)>0?'<button class="detail-add" id="detailAdd">🛒 Add to Cart</button>':'<button class="detail-add" type="button" disabled style="opacity:.55;cursor:not-allowed">Currently out of stock</button>');
  c.innerHTML='<div class="product-detail-grid"><div><div class="product-gallery-main" id="detailMain">'+(first?'<img src="'+escapeHTML(first)+'" alt="'+escapeHTML(p.name)+'">':productIllustration(p))+'</div><div class="product-gallery-thumbs">'+galleryHtml+'</div></div><div class="product-detail-info"><h2>'+escapeHTML(p.name)+'</h2><div class="detail-price">'+priceHtml+'</div><p>'+escapeHTML(p.description||"No description available yet.")+'</p><div class="detail-meta"><b>Category:</b> '+escapeHTML(p.category||"Electronics")+'<br><b>Availability:</b> '+availability+'</div>'+actionHtml+'</div></div>';
  const addButton=c.querySelector("#detailAdd");
  if(addButton)addButton.onclick=()=>{addToCart(String(p.id));closeProductDetails();};
